@@ -11,7 +11,7 @@ on the shell variable dump.
 ## Reproduce
 
 ```
-nix build .#default --impure
+nix build
 ```
 
 Expected: builds successfully, prints `UTC = UTC`.
@@ -24,7 +24,7 @@ ERROR: ArgumentError: Magic file identifier "TZjf" not found.
 ## Verify the contamination
 
 ```
-nix build .#default --impure 2>&1 | grep "nix log" | xargs -I{} sh -c '{}'
+nix build 2>&1 | grep "nix log" | xargs -I{} sh -c '{}'
 # look for the TZjf error
 
 # inspect the artifact directly:
